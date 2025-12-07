@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music-Player</title>
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <script src="js/bootstrap.bundle.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="bg-warning">
+    <div class="container-fluid">
+        <div class="row p-5">
+            <div class="col-sm-3 mx-auto shadow p-5 bg-white " style="border-radius: 30px;">
+                <img src="images/Screenshot 2024-08-28 125755.png" alt="" class="w-100 shadow rounded rounded-5">
+                <audio src="Sajde_Kiye_Hai_Lakhon_[Slowed+Reverb]___Lofi___Textaudio(128k).mp3" id="song"></audio>
+                <div class="row mx-auto text-center py-3">
+                    <div class="col-sm-4"><i class="fa-solid fa-backward fs-5" onclick="me()"></i></div>
+                    <div class="col-sm-4"><i class="fa-solid fa-play fa-2xl" onclick="playpause()" id="songbtn"></i></div>
+                    <div class="col-sm-4"><i class="fa-solid fa-forward fs-5" onclick="ne()"></i></div>
+                </div>
+            </div>
+        </div> 
+    </div>
+    <script>
+     var song=document.getElementById("song");
+     var songbtn=document.getElementById("songbtn");
+    songs=["Sajde_Kiye_Hai_Lakhon_[Slowed+Reverb]___Lofi___Textaudio(128k).mp3","raske_qumar.mp3",""]
+    var i=0;
+
+     function playpause()
+     {
+        if (song.paused)
+     {
+        song.play();
+        songbtn.classList.add("fa-pause");
+        songbtn.classList.remove("fa-play");
+     }
+     else
+     {
+        song.pause();
+        songbtn.classList.add("fa-play");
+        songbtn.classList.remove("fa-pause"); 
+     }
+     }
+     function ne()
+     {
+      song.src=songs[i];
+      i++;
+      song.play();
+      songbtn.classList.add("fa-pause");
+      songbtn.classList.remove("fa-play");
+      if (i==3)
+      {
+        i=0;
+      }
+     }
+    function me()
+    {
+        song.src=songs[i];
+        i--;
+        song.play();
+        songbtn.classList.add("fa-pause");
+        songbtn.classList.remove("fa-play");
+        if(i==-1)
+    {
+        i=2;
+    }
+    }
+    </script>
+</body>
+</html>
